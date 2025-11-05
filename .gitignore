@@ -1,0 +1,32 @@
+# Ignore Python cache and compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.log
+
+# Ignore Jupyter and VSCode settings
+.ipynb_checkpoints/
+.vscode/
+.env
+.venv/
+
+# --- Keep folder but ignore all its contents ---
+# Ignore everything inside docs except the folder itself
+docs/*
+!docs/.gitkeep
+
+# Ignore everything inside weights except the folder itself
+weights/*
+!weights/.gitkeep
+
+# Ignore model checkpoints and data
+*.pth
+*.pt
+*.h5
+*.ckpt
+
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db
