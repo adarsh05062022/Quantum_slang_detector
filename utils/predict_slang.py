@@ -1,6 +1,10 @@
 import torch
 
+from .prepare_data import prepare_data
+
 def predict_slang(model, bert_tokenizer, roberta_tokenizer, text: str, device):
+    
+    text = prepare_data(text)
     """Predict if text contains slang using the enhanced model"""
     model.eval()
 

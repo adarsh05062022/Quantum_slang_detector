@@ -109,7 +109,7 @@ def predict(text:str):
 
     # 3) sample texts
     slangs = []
-    slangs.append(input)
+    slangs.append(text)
     texts = slangs
 
     # 4) run predictions
@@ -123,4 +123,16 @@ def predict(text:str):
         "probs": [float(p) for p in probs],  # [p_not_slang, p_slang]
     }
     return result
+
+if __name__ == "__main__":
+    samples = [
+    "I am sooo happy!!! 😂 #yay",
+    "This is the worst thing I've seen. Terrible.",
+    "random qwerty blorg zzz"
+    ]
+    for s in samples:
+        print("=== SAMPLE ===")
+        predict(s)
+        
+
 

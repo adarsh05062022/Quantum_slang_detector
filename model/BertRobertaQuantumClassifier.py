@@ -1,11 +1,21 @@
+import numpy as np
+import pandas as pd
 import torch
 import torch.nn as nn
 import torch.optim as optim
+from torch.utils.data import Dataset, DataLoader
 from transformers import BertTokenizer, BertModel, RobertaTokenizer, RobertaModel, AutoTokenizer
+import pennylane as qml
+from pennylane import numpy as pnp
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, classification_report
+import matplotlib.pyplot as plt
+from typing import List, Tuple, Dict
 import warnings
 warnings.filterwarnings('ignore')
-from model.AttentionFusion import AttentionFusion
-from model.QuantumLayer import QuantumLayer
+
+from .AttentionFusion import AttentionFusion
+from .QuantumLayer import QuantumLayer
 
 class BertRobertaQuantumClassifier(nn.Module):
     """Enhanced Hybrid BERT+RoBERTa+Quantum classifier"""
@@ -52,14 +62,20 @@ class BertRobertaQuantumClassifier(nn.Module):
             nn.Linear(16, 2)  # Binary classification
         )
 
+    def mean_pool(self,hidden_states, attention_mask):
+        mask = attention_mask.unsqueeze(-1).float()        # (B, L, 1)
+        summed = (hidden_states * mask).sum(dim=1)         # (B, H)
+        counts = mask.sum(dim=1).clamp(min=1e-9)           # (B, 1)
+        return summed / counts                             # (B, H)
+
     def forward(self, bert_input_ids, bert_attention_mask, roberta_input_ids, roberta_attention_mask):
         # BERT encoding
         bert_output = self.bert(input_ids=bert_input_ids, attention_mask=bert_attention_mask)
-        bert_pooled = bert_output.pooler_output
+        bert_pooled = self.mean_pool(bert_output.last_hidden_state, bert_attention_mask)
 
         # RoBERTa encoding
         roberta_output = self.roberta(input_ids=roberta_input_ids, attention_mask=roberta_attention_mask)
-        roberta_pooled = roberta_output.pooler_output
+        roberta_pooled = self.mean_pool(roberta_output.last_hidden_state, roberta_attention_mask)
 
         # Apply dropout to individual outputs
         bert_pooled = self.dropout(bert_pooled)
