@@ -31,7 +31,7 @@ st.write("Type a sentence and the model will predict whether it contains slang. 
 # Input form
 with st.form("detector_form"):
     text = st.text_area("Enter text to analyze", height=140, placeholder="e.g. lol bro that was lit")
-    show_explanations = st.checkbox("Show explainability (token highlights)", value=True)
+    # show_explanations = st.checkbox("Show explainability (token highlights)", value=True)
     submitted = st.form_submit_button("🔎 Predict")
 
 # Attempt to import your predict function; fallback to a dummy
@@ -96,23 +96,23 @@ if submitted:
                 else:
                     st.warning("Low slang probability ❌")
 
-                # Rewriting feature (optional)
-                if st.button("🔁 Suggest Formal Rewriting"):
-                    # naive rewriting: replace slang words (demo)
-                    replacements = {
-                        "lol": "haha",
-                        "brb": "be right back",
-                        "lmao": "that was very funny",
-                        "lit": "exciting",
-                        "yeet": "throw",
-                        "bro": "friend",
-                        "fam": "family",
-                        "sus": "suspicious"
-                    }
-                    words = text.split()
-                    rewritten = " ".join(replacements.get(w.lower().strip(".,!?;:"), w) for w in words)
-                    st.markdown("**Rewritten (formalized):**")
-                    st.write(rewritten)
+                # # Rewriting feature (optional)
+                # if st.button("🔁 Suggest Formal Rewriting"):
+                #     # naive rewriting: replace slang words (demo)
+                #     replacements = {
+                #         "lol": "haha",
+                #         "brb": "be right back",
+                #         "lmao": "that was very funny",
+                #         "lit": "exciting",
+                #         "yeet": "throw",
+                #         "bro": "friend",
+                #         "fam": "family",
+                #         "sus": "suspicious"
+                #     }
+                #     words = text.split()
+                #     rewritten = " ".join(replacements.get(w.lower().strip(".,!?;:"), w) for w in words)
+                #     st.markdown("**Rewritten (formalized):**")
+                #     st.write(rewritten)
 
             with right:
                 st.subheader("Gauge")
@@ -121,16 +121,18 @@ if submitted:
                 st.markdown("<div class='muted'>Tip: Highlighted tokens show which parts of the sentence contributed most.</div>", unsafe_allow_html=True)
 
             st.markdown("---")
-            if show_explanations:
-                st.subheader("Token-level explanation (demo)")
-                # Very simple highlight: mark slang tokens in red-ish pill style
-                toks = text.split()
-                highlighted = []
-                slang_set = {"lol", "brb", "lmao", "lit", "yeet", "bro", "fam", "sus", "wtf", "omg"}
-                for tok in toks:
-                    clean = tok.strip(".,!?:;").lower()
-                    if clean in slang_set:
-                        highlighted.append(f"<span class='slang-token'>{tok}</span>")
-                    else:
-                        highlighted.append(tok)
-                st.markdown(" ".join(highlighted), unsafe_allow_html=True)
+
+            # if show_explanations:
+            #     st.subheader("Token-level explanation (demo)")
+            #     # Very simple highlight: mark slang tokens in red-ish pill style
+            #     toks = text.split()
+            #     highlighted = []
+            #     slang_set = {"lol", "brb", "lmao", "lit", "yeet", "bro", "fam", "sus", "wtf", "omg"}
+            #     for tok in toks:
+            #         clean = tok.strip(".,!?:;").lower()
+            #         if clean in slang_set:
+            #             highlighted.append(f"<span class='slang-token'>{tok}</span>")
+            #         else:
+            #             highlighted.append(tok)
+            #     st.markdown(" ".join(highlighted), unsafe_allow_html=True)
+
