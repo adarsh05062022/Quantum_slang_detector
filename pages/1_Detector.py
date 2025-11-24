@@ -115,11 +115,10 @@ if submitted:
                 #     st.write(rewritten)
 
             with right:
-                st.subheader("Gauge")
+                st.subheader("Slang Meter")
                 st.metric("Slang Probability", f"{p_slang*100:.1f}%")
                 # Display small contextual tips
-                st.markdown("<div class='muted'>Tip: Highlighted tokens show which parts of the sentence contributed most.</div>", unsafe_allow_html=True)
-
+                
             st.markdown("---")
 
             # if show_explanations:

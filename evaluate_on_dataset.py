@@ -306,7 +306,7 @@ def main(args):
 # -------------
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--csv", default= "slang_nonslang_dataset_v4.csv", help="Dataset CSV path (Sentence, Slang)")
+    parser.add_argument("--csv", default= "slang_nonslang_dataset_v6.csv", help="Dataset CSV path (Sentence, Slang)")
     parser.add_argument("--weights", default="weights/slang_model_weights.pth", help="Model weights path")
     parser.add_argument("--out_dir", default="metrices", help="Directory to save results and images")
     parser.add_argument("--batch_size", type=int, default=16)

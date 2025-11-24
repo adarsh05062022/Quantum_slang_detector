@@ -88,9 +88,9 @@ with c1:
 with c2:
     st.markdown('<div class="card">', unsafe_allow_html=True)
     st.subheader("🔬 Research")
-    st.write("Explainability (SHAP/LIME), attention visualizations, and corpus analysis.")
+    st.write("This model detects slang in text and provides confidence estimates for predictions.")
     st.markdown('</div>', unsafe_allow_html=True)
-
+    
 with c3:
     st.markdown('<div class="card">', unsafe_allow_html=True)
     st.subheader("🚀 Production Ready")
